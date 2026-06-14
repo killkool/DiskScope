@@ -9,10 +9,18 @@ Lancement :  python diskscope.py
 """
 
 import os
+import sys
 import string
 import threading
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+
+
+def chemin_ressource(nom):
+    """Retourne le chemin d'une ressource, que l'on soit lance depuis les
+    sources ou depuis l'executable PyInstaller (--onefile)."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, nom)
 
 
 def format_taille(octets):
@@ -42,6 +50,10 @@ class AnalyseurDisque(tk.Tk):
         self.title("DiskScope - Analyseur d'espace disque")
         self.geometry("820x600")
         self.minsize(560, 400)
+        try:
+            self.iconbitmap(chemin_ressource("diskscope.ico"))
+        except Exception:
+            pass
 
         # Cache : chemin -> taille totale en octets (calcule pendant le scan)
         self.tailles = {}
